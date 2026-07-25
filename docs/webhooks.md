@@ -41,6 +41,8 @@ WazzAPI sends these headers with every webhook:
 
 ## Working with message webhooks
 
+Message events include Inbox-parity fields: `content`, `conversation_id`, media fields, and a nested `message` object (same shape as realtime inbox `message.created`).
+
 ```ts
 import { WebhookHandler } from "@wazzapi/wazzapi";
 import type { PublicMessageWebhook } from "@wazzapi/wazzapi";
@@ -51,6 +53,9 @@ const webhook = handler.verifyAndParse(rawBody, request.headers);
 if (webhook.event_type.startsWith("message.")) {
   const messageWebhook = webhook as PublicMessageWebhook;
   console.log(messageWebhook.data.phone_number);
+  console.log(messageWebhook.data.content);
+  console.log(messageWebhook.data.conversation_id);
+  console.log(messageWebhook.data.message); // full Inbox-shaped object when present
   console.log(messageWebhook.data.status);
   console.log(messageWebhook.data.message_type);
 }

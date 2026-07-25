@@ -18,6 +18,25 @@ export interface PublicWebhookMessageData extends WazzapiModel {
 	status: string;
 	direction: string;
 	message_type: string;
+	content?: string | null;
+	conversation_id?: string | null;
+	media_type?: string | null;
+	media_url?: string | null;
+	media_filename?: string | null;
+	media_mimetype?: string | null;
+	payload?: Record<string, unknown> | null;
+	sender_name?: string | null;
+	source?: string | null;
+	chat_type?: string | null;
+	group_jid?: string | null;
+	group_name?: string | null;
+	reply_to_message_id?: string | null;
+	reply_to_whatsapp_id?: string | null;
+	quote_preview?: string | null;
+	quote_message_type?: string | null;
+	quote_sender_label?: string | null;
+	created_at?: Date | null;
+	message?: Record<string, unknown> | null;
 	failure_reason?: string | null;
 	reason?: string | null;
 	sent_at?: Date | null;
@@ -76,6 +95,7 @@ export function parsePublicWebhookMessageData(
 		"delivered_at",
 		"read_at",
 		"failed_at",
+		"created_at",
 	]);
 }
 
