@@ -6,4 +6,5 @@ export { DevicesResource } from "./devices";
 export { GroupsResource } from "./groups";
 export { MessagesResource } from "./messages";
 export { TemplatesResource } from "./templates";
+export { PullSubscriptionsResource } from "./pullSubscriptions";
 export { WebhookSubscriptionsResource } from "./webhookSubscriptions";

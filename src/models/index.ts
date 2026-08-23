@@ -7,4 +7,5 @@ export * from "./groups";
 export * from "./media";
 export * from "./messages";
 export * from "./templates";
+export * from "./pullSubscriptions";
 export * from "./webhooks";

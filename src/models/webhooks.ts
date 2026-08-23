@@ -7,7 +7,10 @@ export type MessageWebhookEvent =
 	| "message.read"
 	| "message.failed";
 
-export type DeviceWebhookEvent = "device.connected" | "device.disconnected";
+export type DeviceWebhookEvent =
+	| "device.connected"
+	| "device.disconnected"
+	| "device.connection_failed";
 export type WebhookEvent = MessageWebhookEvent | DeviceWebhookEvent;
 
 export interface PublicWebhookMessageData extends WazzapiModel {
@@ -74,6 +77,10 @@ export interface PublicMessageWebhook extends WazzapiModel {
 	organization_id: string;
 	webhook_id: string;
 	data: PublicWebhookMessageData;
+	schema_version?: number;
+	event_id?: string;
+	sequence?: number | null;
+	pull_subscription_id?: string | null;
 }
 
 export interface PublicDeviceWebhook extends WazzapiModel {
@@ -83,6 +90,10 @@ export interface PublicDeviceWebhook extends WazzapiModel {
 	organization_id: string;
 	webhook_id: string;
 	data: PublicWebhookDeviceData;
+	schema_version?: number;
+	event_id?: string;
+	sequence?: number | null;
+	pull_subscription_id?: string | null;
 }
 
 export type WebhookPayload = PublicMessageWebhook | PublicDeviceWebhook;

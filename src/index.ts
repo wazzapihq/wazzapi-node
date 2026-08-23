@@ -19,7 +19,14 @@ export * from "./models/groups";
 export * from "./models/media";
 export * from "./models/messages";
 export * from "./models/templates";
+export * from "./models/pullSubscriptions";
 export * from "./models/webhooks";
+export {
+	PullSubscriptionConsumer,
+	WazzapiCursorExpiredError,
+	WazzapiPollerConflictError,
+} from "./pull";
+export type { OffsetStore } from "./pull";
 export {
 	EVENT_HEADER,
 	EVENT_ID_HEADER,
@@ -36,4 +43,4 @@ export {
 	WebhookHandler,
 } from "./webhooks";
 
-export const __version__ = "0.5.2";
+export const __version__ = "0.6.0";

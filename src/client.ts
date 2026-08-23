@@ -8,6 +8,7 @@ import {
 	GroupsResource,
 	MessagesResource,
 	TemplatesResource,
+	PullSubscriptionsResource,
 	WebhookSubscriptionsResource,
 } from "./resources";
 
@@ -29,6 +30,8 @@ export interface WazzapiClientOptions {
 export interface RequestOptions<T> {
 	params?: JsonRecord;
 	jsonBody?: JsonRecord;
+	headers?: Record<string, string>;
+	timeout?: number;
 	responseParser?: (payload: unknown) => T;
 }
 
@@ -90,6 +93,7 @@ export class WazzapiClient {
 	readonly messages: MessagesResource;
 	readonly templates: TemplatesResource;
 	readonly webhookSubscriptions: WebhookSubscriptionsResource;
+	readonly pullSubscriptions: PullSubscriptionsResource;
 
 	constructor(options: WazzapiClientOptions = {}) {
 		const baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
@@ -111,10 +115,15 @@ export class WazzapiClient {
 		this.messages = new MessagesResource(this);
 		this.templates = new TemplatesResource(this);
 		this.webhookSubscriptions = new WebhookSubscriptionsResource(this);
+		this.pullSubscriptions = new PullSubscriptionsResource(this);
 	}
 
 	get webhook_subscriptions(): WebhookSubscriptionsResource {
 		return this.webhookSubscriptions;
+	}
+
+	get pull_subscriptions(): PullSubscriptionsResource {
+		return this.pullSubscriptions;
 	}
 
 	get base_url(): string {
@@ -143,14 +152,19 @@ export class WazzapiClient {
 			? JSON.stringify(serializeData(options.jsonBody))
 			: undefined;
 		const controller = new AbortController();
+		const timeoutMs = options.timeout ?? this.http.timeout;
 		const timeoutId = setTimeout(() => {
 			controller.abort();
-		}, this.http.timeout);
+		}, timeoutMs);
+		const headers = {
+			...this.http.headers,
+			...(options.headers ?? {}),
+		};
 
 		try {
 			const response = await this.http.fetch(url.toString(), {
 				method,
-				headers: this.http.headers,
+				headers,
 				body,
 				signal: controller.signal,
 			});

@@ -4,7 +4,7 @@ Official Node.js and TypeScript SDK for WazzAPI.
 
 This package is a modern Node.js and TypeScript SDK for WazzAPI, built with Bun-powered development, typed models, ESM/CJS output, and an API surface that feels natural in TypeScript.
 
-Use it to inspect WhatsApp devices, send WhatsApp messages, manage contacts and groups, work with templates, verify webhooks, and download encrypted WhatsApp media.
+Use it to inspect WhatsApp devices, send WhatsApp messages, manage contacts and groups, work with templates, verify webhooks, consume Pull events, and download encrypted WhatsApp media.
 
 ## Highlights
 
