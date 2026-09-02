@@ -18,7 +18,16 @@ const offsetStore = {
 
 const client = new WazzapiClient({ apiKey: "org-management-key" });
 const created = await client.pullSubscriptions.create(
-	["message.received", "device.connection_failed"],
+	[
+		"message.received",
+		"message.sent",
+		"message.delivered",
+		"message.read",
+		"message.failed",
+		"device.connected",
+		"device.disconnected",
+		"device.connection_failed",
+	],
 	"private CRM consumer",
 );
 const token = created.token; // visible once; store this securely
