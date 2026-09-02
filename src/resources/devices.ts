@@ -36,6 +36,22 @@ export class DevicesResource extends BaseResource {
 		return this.getQr(deviceId);
 	}
 
+	async pairPhone(
+		deviceId: string,
+		phone: string,
+	): Promise<Record<string, unknown>> {
+		return this._client._request("POST", `/api/v1/devices/${deviceId}/pair-phone`, {
+			jsonBody: { phone },
+		});
+	}
+
+	async pair_phone(
+		deviceId: string,
+		phone: string,
+	): Promise<Record<string, unknown>> {
+		return this.pairPhone(deviceId, phone);
+	}
+
 	async getStatus(deviceId: string): Promise<Record<string, unknown>> {
 		return this._client._request("GET", `/api/v1/devices/${deviceId}/status`);
 	}
