@@ -10,6 +10,7 @@ Official documentation for the WazzAPI Node.js and TypeScript SDK.
 - Manage contacts and contact groups
 - Create, preview, update, and delete reusable templates
 - Verify and parse incoming webhook payloads
+- Consume events over Pull long polling with a durable offset store
 - Download and decrypt encrypted WhatsApp media files
 - Work with typed request and response models in TypeScript
 
@@ -59,5 +60,6 @@ console.log(response.message_id);
 - [Contacts](./contacts.md)
 - [Templates](./templates.md)
 - [Webhooks](./webhooks.md)
+- [Pull events](./pull.md)
 - [Media](./media.md)
 - [Errors](./errors.md)

@@ -45,12 +45,19 @@ The webhook helpers raise these classes:
 - `WazzapiWebhookVerificationError`
 - `WazzapiWebhookParseError`
 
+## Pull errors
+
+- `WazzapiPollerConflictError` — another poller is already active on the subscription
+- `WazzapiCursorExpiredError` — the offset is older than retained events
+
 ## Error hierarchy
 
 ```text
 WazzapiError
 ├── WazzapiAPIError
 ├── WazzapiMediaError
+├── WazzapiPollerConflictError
+├── WazzapiCursorExpiredError
 └── WazzapiWebhookError
     ├── WazzapiWebhookVerificationError
     └── WazzapiWebhookParseError
