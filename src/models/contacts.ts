@@ -41,7 +41,7 @@ export interface CSVImportResponse extends WazzapiModel {
 	success: boolean;
 	imported: number;
 	updated: number;
-	errors: string[];
+	errors: Record<string, unknown>[];
 	rows_processed: number;
 }
 
@@ -81,7 +81,7 @@ export interface ContactItem extends WazzapiModel {
 	whatsapp_name?: string | null;
 	profile_picture_url?: string | null;
 	source: string;
-	source_details?: StringMap | null;
+	source_details?: string | null;
 	is_opted_out: boolean;
 	tags: string[];
 	last_message_at?: Date | null;
@@ -117,7 +117,7 @@ export interface ContactResponse extends WazzapiModel {
 	profile_picture_url?: string | null;
 	custom_fields?: StringMap | null;
 	source: string;
-	source_details?: StringMap | null;
+	source_details?: string | null;
 	is_opted_out: boolean;
 	opted_out_at?: Date | null;
 	tags: string[];
