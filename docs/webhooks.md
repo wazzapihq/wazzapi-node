@@ -33,6 +33,7 @@ WazzAPI sends these headers with every webhook:
 - `message.delivered` — outbound message delivered
 - `message.read` — outbound message read by recipient
 - `message.failed` — outbound message failed
+- `message.reaction` — contact added, changed, or removed an emoji reaction
 
 ### Device events
 
@@ -53,7 +54,12 @@ import type { PublicMessageWebhook } from "@wazzapi/wazzapi";
 const handler = new WebhookHandler("your-webhook-secret");
 const webhook = handler.verifyAndParse(rawBody, request.headers);
 
-if (webhook.event_type.startsWith("message.")) {
+if (webhook.event_type === "message.reaction") {
+  console.log(webhook.data.sender);
+  console.log(webhook.data.emoji);
+  console.log(webhook.data.action); // "added" or "removed"
+  console.log(webhook.data.target_whatsapp_message_id);
+} else if (webhook.event_type.startsWith("message.")) {
   const messageWebhook = webhook as PublicMessageWebhook;
   console.log(messageWebhook.data.phone_number);
   console.log(messageWebhook.data.content);
