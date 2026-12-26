@@ -71,6 +71,47 @@ describe("webhooks", () => {
 		expect(parsed.timestamp instanceof Date).toBe(true);
 	});
 
+	test("verifies and parses reaction webhook", () => {
+		const reactionPayload = {
+			id: "e4a92c11-7d5b-42b0-9f12-2d4f0a8b6c3e",
+			event_type: "message.reaction",
+			timestamp: "2026-12-26T11:59:00Z",
+			organization_id: "0f1d6e38-d6bc-49be-9c39-1fcf2f946d7e",
+			webhook_id: "a17d6351-d8f6-4cd8-ae0e-fce090afdb8f",
+			data: {
+				device_id: "16ae7359-d542-435d-ac7d-5d154857a7e8",
+				whatsapp_account_id: "16ae7359-d542-435d-ac7d-5d154857a7e8",
+				conversation_id: "2c8c9c7c-4a28-4d9f-8d8e-b83ca8012f1d",
+				sender: "6281234567890",
+				phone_number: "6281234567890",
+				sender_lid: "251453205643418@lid",
+				phone_resolved: true,
+				target_message_id: "5c2d9f7b-41c8-4c5c-96f9-89a99322c4f8",
+				target_whatsapp_message_id: "3EB0A1B2C3D4E5F6",
+				target_direction: "outbound",
+				emoji: "👍",
+				action: "added",
+				timestamp: "2026-12-26T11:59:00Z",
+			},
+		};
+		const payload = encode(reactionPayload);
+		const handler = new WebhookHandler(SECRET);
+		const headers = {
+			[SIGNATURE_HEADER]: handler.generateSignature(payload),
+			[EVENT_HEADER]: "message.reaction",
+			[EVENT_ID_HEADER]: "evt_react_1",
+		};
+
+		const parsed = handler.verifyAndParse(payload, headers);
+		expect(parsed.event_type).toBe("message.reaction");
+		if (parsed.event_type === "message.reaction") {
+			expect(parsed.data.sender).toBe("6281234567890");
+			expect(parsed.data.emoji).toBe("👍");
+			expect(parsed.data.action).toBe("added");
+			expect(parsed.data.timestamp instanceof Date).toBe(true);
+		}
+	});
+
 	test("parseWebhook helper works", () => {
 		const payload = encode(MESSAGE_PAYLOAD);
 		const handler = new WebhookHandler(SECRET);
