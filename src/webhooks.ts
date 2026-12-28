@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import {
 	parsePublicDeviceWebhook,
 	parsePublicMessageWebhook,
+	parsePublicReactionWebhook,
 	type WebhookPayload,
 } from "./models";
 
@@ -149,6 +150,9 @@ export class WebhookHandler {
 			);
 		}
 
+		if (eventType === "message.reaction") {
+			return parsePublicReactionWebhook(rawPayload);
+		}
 		if (eventType.startsWith("message.")) {
 			return parsePublicMessageWebhook(rawPayload);
 		}
