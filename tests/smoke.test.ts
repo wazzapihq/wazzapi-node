@@ -10,7 +10,7 @@ import {
 
 describe("smoke", () => {
 	test("basic exports are wired", () => {
-		expect(__version__).toBe("0.7.1");
+		expect(__version__).toBe("0.8.0");
 
 		const client = new WazzapiClient({ apiKey: "smoke-test-token" });
 		expect(client.http.baseUrl).toBe("https://api.wazzapi.com");

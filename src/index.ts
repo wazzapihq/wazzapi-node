@@ -43,4 +43,4 @@ export {
 	WebhookHandler,
 } from "./webhooks";
 
-export const __version__ = "0.7.1";
+export const __version__ = "0.8.0";
